@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-04
+
 ### Added
 
 - First version of the Finary integration, created from the Gladys JavaScript template.
@@ -26,4 +28,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices, the Open-Meteo weather example and their manifest entries, tests and documentation.
 
-[Unreleased]: https://github.com/gboulvin/gladys-finary/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-finary/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-finary/releases/tag/v1.1.0

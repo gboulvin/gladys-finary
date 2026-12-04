@@ -1,6 +1,6 @@
 {
   "name": "gladys-finary",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Finary (unofficial) net worth integration for Gladys Assistant.",
   "type": "module",
