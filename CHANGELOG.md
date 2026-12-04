@@ -13,5 +13,17 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Finary integration, created from the Gladys JavaScript template.
+- Finary portfolio device (net worth and gain in euros), read from Finary's unofficial web API with the email and password of the account.
+- `net_worth_changed` scene trigger, `refresh_portfolio` scene action and `portfolio` dashboard widget.
+- "Test the Finary connection" action and documentation in English, French, German and Spanish.
+
+### Changed
+
+- SDK `@gladysassistant/integration-sdk` checked: 0.16.1 is already the latest version.
+- Cloud transport only, and cover image drawn for Finary.
+
+### Removed
+
+- The template demo devices, the Open-Meteo weather example and their manifest entries, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-finary/commits/main

@@ -3,177 +3,296 @@
   "type": "device",
   "name": "Finary",
   "description": {
-    "en": "Patrimoine (non officiel)",
-    "fr": "Intégration Finary pour Gladys Assistant.",
-    "de": "Finary-Integration für Gladys Assistant.",
-    "es": "Integración de Finary para Gladys Assistant."
+    "en": "Track your Finary net worth and gains in Gladys (unofficial)",
+    "fr": "Suivez votre patrimoine et vos gains Finary dans Gladys (non officiel)",
+    "de": "Verfolgen Sie Ihr Finary-Vermögen und Ihre Gewinne in Gladys (inoffiziell)",
+    "es": "Siga su patrimonio y ganancias de Finary en Gladys (no oficial)"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-finary:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-finary/main/cover.png",
   "categories": ["services"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with your Finary email and password (accounts with two-factor authentication are not supported). This integration is unofficial: it uses the same web API as finary.com.",
+        "fr": "Connectez-vous avec l'e-mail et le mot de passe Finary (les comptes à double authentification ne sont pas pris en charge). Intégration non officielle : elle utilise la même API web que finary.com.",
+        "de": "Melden Sie sich mit E-Mail und Passwort von Finary an (Konten mit Zwei-Faktor-Authentifizierung werden nicht unterstützt). Inoffizielle Integration: Sie nutzt dieselbe Web-API wie finary.com.",
+        "es": "Inicie sesión con el correo y la contraseña de Finary (las cuentas con autenticación de dos factores no son compatibles). Integración no oficial: usa la misma API web que finary.com."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://finary.com",
+          "label": {
+            "en": "Finary website",
+            "fr": "Site de Finary",
+            "de": "Finary-Website",
+            "es": "Sitio de Finary"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Email of your Finary account.",
+        "fr": "E-mail de votre compte Finary.",
+        "de": "E-Mail Ihres Finary-Kontos.",
+        "es": "Correo de su cuenta de Finary."
+      },
+      "placeholder": {
+        "en": "e.g. name@example.com",
+        "fr": "ex. nom@exemple.fr",
+        "de": "z. B. name@beispiel.de",
+        "es": "p. ej. nombre@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "Password of your Finary account, stored by Gladys.",
+        "fr": "Mot de passe de votre compte Finary, conservé par Gladys.",
+        "de": "Passwort Ihres Finary-Kontos, von Gladys gespeichert.",
+        "es": "Contraseña de su cuenta de Finary, guardada por Gladys."
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "alert_threshold",
+      "type": "number",
+      "label": {
+        "en": "Alert threshold (%)",
+        "fr": "Seuil d'alerte (%)",
+        "de": "Alarmschwelle (%)",
+        "es": "Umbral de alerta (%)"
+      },
+      "description": {
+        "en": "Net worth move, in percent, that fires the \"Net worth changed\" scene trigger.",
+        "fr": "Variation du patrimoine, en pourcentage, qui déclenche « Patrimoine modifié » dans les scènes.",
+        "de": "Veränderung des Vermögens in Prozent, die den Szenen-Auslöser „Vermögen geändert“ auslöst.",
+        "es": "Variación del patrimonio, en porcentaje, que activa el disparador «Patrimonio modificado»."
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 1,
+      "min": 0.1,
+      "max": 50
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often Finary is read, in seconds (15 minutes minimum, to spare the unofficial API).",
+        "fr": "Fréquence de lecture de Finary, en secondes (15 minutes minimum, pour ménager l'API non officielle).",
+        "de": "Wie oft Finary gelesen wird, in Sekunden (mindestens 15 Minuten, um die inoffizielle API zu schonen).",
+        "es": "Frecuencia de lectura de Finary, en segundos (mínimo 15 minutos, para no saturar la API no oficial)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 1800,
+      "min": 900,
+      "max": 86400
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the Finary connection",
+        "fr": "Tester la connexion à Finary",
+        "de": "Finary-Verbindung testen",
+        "es": "Probar la conexión con Finary"
+      },
+      "timeout_seconds": 45
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "net_worth_changed",
+      "label": {
+        "en": "Net worth changed",
+        "fr": "Patrimoine modifié",
+        "de": "Vermögen geändert",
+        "es": "Patrimonio modificado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "Your Finary net worth moved up or down by more than the alert threshold.",
+        "fr": "Votre patrimoine Finary a varié de plus que le seuil d'alerte.",
+        "de": "Ihr Finary-Vermögen hat sich um mehr als die Alarmschwelle verändert.",
+        "es": "Su patrimonio de Finary varió más que el umbral de alerta."
       },
       "fields": [
         {
-          "key": "device",
+          "key": "direction",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Direction",
+            "fr": "Sens",
+            "de": "Richtung",
+            "es": "Sentido"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "up",
+              "label": {
+                "en": "Up",
+                "fr": "Hausse",
+                "de": "Anstieg",
+                "es": "Subida"
+              }
+            },
+            {
+              "value": "down",
+              "label": {
+                "en": "Down",
+                "fr": "Baisse",
+                "de": "Rückgang",
+                "es": "Bajada"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "direction",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Direction (up or down)",
+            "fr": "Sens (up ou down)",
+            "de": "Richtung (up oder down)",
+            "es": "Sentido (up o down)"
+          }
+        },
+        {
+          "key": "net_worth",
+          "type": "number",
+          "label": {
+            "en": "Net worth",
+            "fr": "Patrimoine",
+            "de": "Vermögen",
+            "es": "Patrimonio"
+          }
+        },
+        {
+          "key": "change_amount",
+          "type": "number",
+          "label": {
+            "en": "Change (amount)",
+            "fr": "Variation (montant)",
+            "de": "Veränderung (Betrag)",
+            "es": "Variación (importe)"
+          }
+        },
+        {
+          "key": "change_percent",
+          "type": "number",
+          "label": {
+            "en": "Change (%)",
+            "fr": "Variation (%)",
+            "de": "Veränderung (%)",
+            "es": "Variación (%)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_portfolio",
+      "label": {
+        "en": "Refresh the Finary portfolio",
+        "fr": "Actualiser le portefeuille Finary",
+        "de": "Finary-Portfolio aktualisieren",
+        "es": "Actualizar la cartera de Finary"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read Finary now and return the net worth and gain.",
+        "fr": "Lit Finary maintenant et renvoie le patrimoine et le gain.",
+        "de": "Liest Finary jetzt und gibt Vermögen und Gewinn zurück.",
+        "es": "Lee Finary ahora y devuelve el patrimonio y la ganancia."
+      },
+      "timeout_seconds": 45,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "net_worth",
+          "type": "number",
+          "label": {
+            "en": "Net worth",
+            "fr": "Patrimoine",
+            "de": "Vermögen",
+            "es": "Patrimonio"
+          }
+        },
+        {
+          "key": "gain_amount",
+          "type": "number",
+          "label": {
+            "en": "Gain (amount)",
+            "fr": "Gain (montant)",
+            "de": "Gewinn (Betrag)",
+            "es": "Ganancia (importe)"
+          }
+        },
+        {
+          "key": "gain_percent",
+          "type": "number",
+          "label": {
+            "en": "Gain (%)",
+            "fr": "Gain (%)",
+            "de": "Gewinn (%)",
+            "es": "Ganancia (%)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "portfolio",
+      "label": {
+        "en": "Finary portfolio",
+        "fr": "Portefeuille Finary",
+        "de": "Finary-Portfolio",
+        "es": "Cartera de Finary"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Live net worth, variation and a refresh button.",
+        "fr": "Patrimoine en direct, variation et bouton d'actualisation.",
+        "de": "Vermögen live, Veränderung und Aktualisieren-Schaltfläche.",
+        "es": "Patrimonio en vivo, variación y botón de actualizar."
+      },
+      "icon": "trending-up",
+      "action_timeout_seconds": 45
     }
   ]
 }
