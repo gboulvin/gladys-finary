@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f1b3d"/>
+      <stop offset="1" stop-color="#1d3a8a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <g fill="#ffffff" fill-opacity="0.12">
+    <rect x="130" y="300" width="70" height="120" rx="8"/>
+    <rect x="230" y="250" width="70" height="170" rx="8"/>
+    <rect x="330" y="200" width="70" height="220" rx="8"/>
+  </g>
+  <g fill="#38d9a9">
+    <rect x="430" y="150" width="70" height="270" rx="8"/>
+    <rect x="530" y="100" width="70" height="320" rx="8"/>
+  </g>
+  <polyline points="165,280 265,230 365,190 465,135 565,85" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="565" cy="85" r="14" fill="#ffffff"/>
+  <text x="400" y="505" font-family="sans-serif" font-size="84" font-weight="700" fill="#ffffff" text-anchor="middle">Finary</text>
+</svg>
